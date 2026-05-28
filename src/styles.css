@@ -1,0 +1,677 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #f5f7fb;
+  background: #080b10;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 107, 53, 0.2), transparent 28rem),
+    radial-gradient(circle at 85% 18%, rgba(0, 166, 166, 0.2), transparent 24rem),
+    linear-gradient(90deg, rgba(245, 247, 251, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(245, 247, 251, 0.055) 1px, transparent 1px),
+    #080b10;
+  background-size: 36px 36px;
+}
+
+body::selection {
+  background: #ffd166;
+  color: #080b10;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-line px-4 py-2 font-bold transition duration-200;
+  }
+
+  .btn-dark {
+    @apply bg-aqua text-white shadow-sharp hover:-translate-y-0.5 hover:bg-lemon hover:text-ink hover:shadow-none;
+  }
+
+  .btn-light {
+    @apply bg-panel text-paper hover:-translate-y-0.5 hover:bg-lemon hover:text-ink;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border-2 border-line bg-panel text-paper transition hover:-translate-y-0.5 hover:bg-lemon hover:text-ink;
+  }
+
+  .nav-link {
+    @apply rounded-md px-3 py-2 text-sm font-bold text-paper/70 transition hover:bg-lemon hover:text-ink;
+  }
+
+  .mobile-link {
+    @apply block rounded-md px-3 py-3 font-bold text-paper hover:bg-lemon hover:text-ink;
+  }
+
+  .eyebrow {
+    @apply inline-flex w-fit rounded-md border-2 border-aqua bg-panel px-3 py-1 font-mono text-xs font-bold uppercase text-lemon;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.72fr);
+    gap: 2rem;
+  }
+
+  .hero-stage {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at var(--spot-x) var(--spot-y), rgba(0, 166, 166, 0.22), transparent 18rem),
+      linear-gradient(135deg, rgba(255, 107, 53, 0.08), transparent 40%);
+    transition: background 0.12s ease;
+  }
+
+  .hero-stage::after {
+    content: "";
+    position: absolute;
+    inset: 72px 18px auto auto;
+    width: min(36vw, 520px);
+    height: min(36vw, 520px);
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(245, 247, 251, 0.12) 2px, transparent 2px),
+      linear-gradient(rgba(245, 247, 251, 0.12) 2px, transparent 2px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(circle, black, transparent 70%);
+    opacity: 0.8;
+    transform: rotate(-8deg);
+  }
+
+  .portrait-card {
+    @apply relative h-[440px] w-full max-w-[360px] overflow-hidden rounded-md border-4 border-line bg-lemon shadow-sharp;
+    transform: rotate(2deg);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    padding: 0;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .portrait-card:hover {
+    transform: rotate(-1deg) translateY(-8px);
+    box-shadow: 14px 14px 0 #00a6a6;
+  }
+
+  .portrait-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 10px solid rgba(255, 255, 255, 0.36);
+    pointer-events: none;
+  }
+
+  .quote-tag {
+    @apply absolute max-w-[190px] rounded-md border-2 border-line px-3 py-2 font-mono text-xs font-bold text-ink shadow-sharp;
+    animation: float 5.5s ease-in-out infinite;
+  }
+
+  .quote-tag:nth-of-type(3) {
+    animation-delay: 0.9s;
+  }
+
+  .orbit-ring {
+    @apply absolute rounded-full border-2 border-dashed border-aqua/40;
+    width: min(84vw, 470px);
+    height: min(84vw, 470px);
+    animation: spinSlow 22s linear infinite;
+  }
+
+  .mini-console {
+    @apply absolute -bottom-2 left-8 rounded-md border-2 border-line bg-ink px-4 py-3 font-mono text-xs font-bold text-paper shadow-sharp;
+  }
+
+  .stat-tile {
+    @apply rounded-md border-2 border-line bg-panel/80 p-3 shadow-sharp backdrop-blur transition hover:-translate-y-1 hover:bg-lemon hover:shadow-none;
+  }
+
+  .stat-tile strong {
+    @apply block font-display text-3xl font-black leading-none text-paper;
+  }
+
+  .stat-tile span {
+    @apply mt-1 block text-xs font-bold uppercase leading-tight text-paper/60;
+  }
+
+  .terminal-window {
+    @apply relative mt-6 overflow-hidden rounded-md border-2 border-line bg-ink shadow-sharp;
+  }
+
+  .terminal-window::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, rgba(0, 166, 166, 0.08), transparent);
+    animation: scan 5s linear infinite;
+    pointer-events: none;
+  }
+
+  .dot {
+    @apply h-3 w-3 rounded-full border border-white/20;
+  }
+
+  .terminal-line {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: showLine 0.6s ease forwards;
+  }
+
+  .terminal-command {
+    @apply rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-paper transition hover:border-aqua hover:bg-aqua hover:text-ink;
+  }
+
+  .sound-toggle {
+    @apply min-h-11 rounded-md border-2 border-line bg-panel px-4 py-2 font-mono text-xs font-black uppercase text-lemon transition hover:-translate-y-0.5 hover:bg-lemon hover:text-ink;
+  }
+
+  .roast-panel {
+    @apply rounded-md border-2 border-line bg-panel p-5 shadow-sharp sm:p-7;
+  }
+
+  .roast-panel h2,
+  .boss-card h2 {
+    @apply mt-4 font-display text-4xl font-black leading-tight text-paper sm:text-5xl;
+  }
+
+  .mode-grid {
+    @apply mt-6 grid gap-3 sm:grid-cols-3;
+  }
+
+  .mode-grid button {
+    @apply min-h-20 rounded-md border-2 border-line bg-night px-3 py-3 text-sm font-black text-paper transition hover:-translate-y-1 hover:bg-lemon hover:text-ink;
+  }
+
+  .mode-grid button.active {
+    @apply border-aqua bg-aqua text-white;
+  }
+
+  .roast-output {
+    @apply mt-5 flex gap-3 rounded-md border border-white/10 bg-night p-4 text-paper;
+  }
+
+  .roast-output p {
+    @apply leading-7 text-paper/70;
+  }
+
+  .roast-output strong {
+    @apply mt-2 block font-mono text-sm text-lemon;
+  }
+
+  .bug-hunt {
+    @apply rounded-md border-2 border-line bg-panel p-5 shadow-sharp sm:p-7;
+  }
+
+  .bug-hunt h3 {
+    @apply mt-2 font-display text-3xl font-black text-paper;
+  }
+
+  .bug-score {
+    @apply flex shrink-0 items-center gap-2 rounded-md border border-white/10 bg-night px-3 py-2 font-mono text-sm font-bold text-aqua;
+  }
+
+  .bug-board {
+    @apply relative mt-5 min-h-80 overflow-hidden rounded-md border border-white/10 bg-night;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.16), transparent 15rem),
+      radial-gradient(circle at 80% 70%, rgba(0, 166, 166, 0.18), transparent 16rem),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: auto, auto, 30px 30px, 30px 30px;
+  }
+
+  .bug-track-line {
+    @apply absolute left-[10%] top-1/2 h-1 w-[80%] -translate-y-1/2 rounded-full bg-aqua/25;
+  }
+
+  .hidden-bug {
+    @apply absolute z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md border-2 border-line bg-ink text-lemon shadow-sharp transition hover:scale-110 hover:bg-flame hover:text-white;
+  }
+
+  .hidden-bug.found {
+    @apply bg-aqua text-white opacity-60;
+  }
+
+  .bug-caption {
+    @apply absolute bottom-4 left-4 right-4 rounded-md border border-white/10 bg-ink/80 p-3 font-mono text-xs font-bold text-paper/75 backdrop-blur;
+  }
+
+  .section {
+    @apply py-20 sm:py-24;
+  }
+
+  .section-heading {
+    @apply max-w-3xl;
+  }
+
+  .section-heading h2 {
+    @apply mt-4 font-display text-4xl font-black leading-tight sm:text-5xl;
+  }
+
+  .project-card {
+    @apply cursor-pointer overflow-hidden rounded-md border-2 border-line bg-panel text-paper shadow-sharp transition duration-200 hover:-translate-y-1 hover:border-aqua hover:shadow-none;
+    min-height: 100%;
+  }
+
+  .project-card.is-active {
+    @apply bg-[#172234];
+    transform: translateY(-6px);
+    box-shadow: 0 0 0 3px #00a6a6, 8px 8px 0 #080b10;
+  }
+
+  .project-thumb {
+    @apply relative h-44 overflow-hidden rounded-md border-2 border-line bg-ink;
+  }
+
+  .project-thumb img {
+    @apply h-full w-full object-cover opacity-80 transition duration-500;
+  }
+
+  .project-card:hover .project-thumb img {
+    transform: scale(1.08);
+  }
+
+  .project-thumb span {
+    @apply absolute bottom-3 left-3 rounded-md border border-white/20 bg-ink/80 px-3 py-1 font-mono text-xs font-bold uppercase text-paper backdrop-blur;
+  }
+
+  .project-icon {
+    @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md border-2 border-line bg-aqua text-white;
+  }
+
+  .chip {
+    @apply rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-bold text-paper/70;
+  }
+
+  .win-pill {
+    @apply rounded-md bg-white/5 px-3 py-2 text-center text-xs font-extrabold text-paper;
+  }
+
+  .route-score {
+    @apply flex w-fit items-center gap-2 rounded-md border border-white/10 bg-white/5 px-4 py-3 font-mono text-sm font-bold text-lemon;
+  }
+
+  .road-game {
+    @apply relative mt-10 min-h-[430px] overflow-hidden rounded-md border-2 border-line bg-panel p-5 shadow-soft;
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      radial-gradient(circle at 20% 20%, rgba(0, 166, 166, 0.18), transparent 18rem),
+      radial-gradient(circle at 86% 70%, rgba(255, 209, 102, 0.16), transparent 16rem);
+    background-size: 38px 38px, 38px 38px, auto, auto;
+  }
+
+  .road-svg {
+    position: absolute;
+    inset: 14%;
+    height: 72%;
+    width: 72%;
+    overflow: visible;
+  }
+
+  .road-svg path {
+    fill: none;
+    stroke: rgba(247, 242, 232, 0.42);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 10 10;
+    filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.2));
+  }
+
+  .route-stop {
+    @apply absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 rounded-md border-2 border-line bg-night px-3 py-2 text-xs font-black text-paper shadow-sharp transition hover:bg-lemon hover:text-ink hover:shadow-none;
+  }
+
+  .route-stop.open {
+    @apply bg-aqua text-white;
+  }
+
+  .route-stop.active {
+    @apply bg-lemon text-ink;
+    box-shadow: 0 0 0 4px rgba(0, 166, 166, 0.55), 8px 8px 0 #080b10;
+  }
+
+  .route-car {
+    @apply absolute z-20 h-12 w-20 -translate-x-1/2 -translate-y-1/2 transition-all duration-700 ease-out;
+  }
+
+  .car-body {
+    @apply absolute bottom-3 left-1 h-7 w-16 rounded-md border-2 border-line bg-flame shadow-sharp;
+  }
+
+  .car-window {
+    @apply absolute bottom-7 left-6 h-5 w-8 rounded-t-md border-2 border-line bg-aqua;
+  }
+
+  .wheel {
+    @apply absolute bottom-0 h-5 w-5 rounded-full border-2 border-paper bg-ink;
+    animation: wheelSpin 0.65s linear infinite;
+  }
+
+  .wheel.left {
+    left: 9px;
+  }
+
+  .wheel.right {
+    right: 14px;
+  }
+
+  .skill-route {
+    @apply mt-6 grid gap-5 rounded-md border-2 border-paper/20 bg-paper/5 p-5 lg:grid-cols-[0.35fr_0.65fr];
+  }
+
+  .skill-route h3 {
+    @apply mt-2 font-display text-3xl font-black text-paper;
+  }
+
+  .skill-map {
+    @apply relative min-h-56 overflow-hidden rounded-md border border-white/10 bg-night;
+  }
+
+  .skill-map svg {
+    @apply absolute inset-0 h-full w-full;
+  }
+
+  .skill-map path {
+    fill: none;
+    stroke: #ffd166;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 7 5;
+  }
+
+  .skill-stop {
+    @apply absolute -translate-x-1/2 -translate-y-1/2 rounded-md border border-paper/20 bg-aqua px-3 py-2 text-xs font-black text-white shadow-soft;
+  }
+
+  .featured-project {
+    @apply mt-10 grid gap-6 rounded-md border-2 border-paper/20 bg-paper/5 p-5 shadow-soft backdrop-blur lg:grid-cols-[1.1fr_0.9fr] lg:p-7;
+  }
+
+  .featured-copy h3 {
+    @apply font-display text-4xl font-black leading-tight text-paper;
+  }
+
+  .dark-chip {
+    @apply rounded-md border border-paper/15 bg-paper/10 px-3 py-1.5 text-xs font-bold text-paper/75;
+  }
+
+  .challenge-box {
+    @apply mt-6 rounded-md border border-white/10 bg-ink/70 p-4;
+  }
+
+  .challenge-box p {
+    @apply font-display text-xl font-black leading-snug text-paper;
+  }
+
+  .challenge-box button {
+    @apply rounded-md border border-paper/20 bg-paper px-3 py-2 text-xs font-black text-ink transition hover:bg-lemon;
+  }
+
+  .challenge-box strong {
+    @apply mt-3 block font-mono text-xs uppercase text-aqua;
+  }
+
+  .featured-device {
+    @apply relative overflow-hidden rounded-md border-2 border-paper/20 bg-ink shadow-sharp;
+    min-height: 320px;
+  }
+
+  .device-bg {
+    @apply absolute inset-0 h-full w-full object-cover opacity-25;
+  }
+
+  .device-top {
+    @apply relative z-10 flex gap-2 border-b border-white/10 bg-ink/70 px-4 py-3 backdrop-blur;
+  }
+
+  .device-top span {
+    @apply h-3 w-3 rounded-full bg-white/20;
+  }
+
+  .device-screen {
+    @apply relative z-10 flex min-h-[280px] flex-col gap-3 overflow-hidden p-5;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .device-row {
+    @apply flex items-center gap-2 rounded-md border border-white/10 bg-white/10 px-3 py-3 font-bold text-paper;
+  }
+
+  .signal-map {
+    @apply absolute bottom-6 right-6 h-32 w-32 rounded-full border border-aqua/40;
+  }
+
+  .signal-map span {
+    @apply absolute h-4 w-4 rounded-full border-2 border-ink bg-lemon;
+    animation: pulseNode 2.4s ease-in-out infinite;
+  }
+
+  .signal-map span:nth-child(1) {
+    left: 12px;
+    top: 46px;
+  }
+
+  .signal-map span:nth-child(2) {
+    right: 16px;
+    top: 20px;
+    animation-delay: 0.25s;
+  }
+
+  .signal-map span:nth-child(3) {
+    bottom: 18px;
+    left: 48px;
+    animation-delay: 0.5s;
+  }
+
+  .signal-map span:nth-child(4) {
+    bottom: 42px;
+    right: 30px;
+    animation-delay: 0.75s;
+  }
+
+  .skill-board {
+    @apply grid grid-cols-2 gap-3 sm:grid-cols-3;
+  }
+
+  .skill-tile {
+    @apply flex min-h-24 items-center justify-center rounded-md border-2 border-line bg-panel p-4 text-center font-display font-black text-paper shadow-sharp transition hover:-translate-y-1 hover:bg-lemon hover:text-ink hover:shadow-none;
+    animation: popIn 0.45s ease both;
+    animation-delay: var(--delay);
+  }
+
+  .skill-tile.active {
+    @apply bg-aqua text-white;
+    box-shadow: 8px 8px 0 #080b10;
+  }
+
+  .skill-readout {
+    @apply mt-7 flex flex-wrap items-center gap-3 rounded-md border-2 border-line bg-panel p-4 text-paper shadow-sharp;
+  }
+
+  .skill-readout span {
+    @apply font-display text-xl font-black;
+  }
+
+  .skill-readout small {
+    @apply font-mono text-xs font-bold uppercase text-paper/50;
+  }
+
+  .boss-card {
+    @apply grid gap-6 rounded-md border-2 border-line bg-panel p-5 shadow-sharp sm:p-7 lg:grid-cols-[0.78fr_1.22fr];
+  }
+
+  .boss-console {
+    @apply rounded-md border border-white/10 bg-night p-5;
+  }
+
+  .boss-health {
+    @apply grid gap-3 rounded-md border border-white/10 bg-ink p-4 font-mono text-sm font-bold text-paper;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+  }
+
+  .boss-health div {
+    @apply h-3 overflow-hidden rounded-full bg-white/10;
+  }
+
+  .boss-health i {
+    @apply block h-full rounded-full bg-flame transition-all duration-500;
+  }
+
+  .boss-question {
+    @apply mt-6 font-display text-2xl font-black leading-snug text-paper;
+  }
+
+  .boss-options {
+    @apply mt-5 grid gap-3 sm:grid-cols-3;
+  }
+
+  .boss-options button {
+    @apply min-h-20 rounded-md border-2 border-line bg-panel px-4 py-3 text-sm font-black text-paper transition hover:-translate-y-1 hover:bg-lemon hover:text-ink;
+  }
+
+  .boss-message {
+    @apply mt-5 rounded-md border border-white/10 bg-white/5 p-3 font-mono text-sm font-bold text-aqua;
+  }
+
+  .boss-win {
+    @apply mt-6 rounded-md border border-aqua/40 bg-aqua/10 p-5 text-paper;
+  }
+
+  .boss-win h3 {
+    @apply mt-3 font-display text-3xl font-black;
+  }
+
+  .boss-win p {
+    @apply my-4 leading-7 text-paper/75;
+  }
+
+  .contact-row {
+    @apply flex min-h-12 items-center gap-3 rounded-md border-2 border-line bg-panel px-4 py-3 font-bold text-paper shadow-sharp transition hover:-translate-y-0.5 hover:bg-lemon hover:text-ink hover:shadow-none;
+  }
+
+  .message-panel {
+    @apply rounded-md border-2 border-line bg-panel p-5 shadow-sharp sm:p-7;
+  }
+
+  .form-label {
+    @apply mt-5 block text-sm font-black uppercase text-paper;
+  }
+
+  .form-label input,
+  .form-label textarea {
+    @apply mt-2 w-full rounded-md border-2 border-line bg-night px-4 py-3 text-base font-medium normal-case text-paper outline-none transition placeholder:text-paper/35 focus:border-aqua focus:bg-ink;
+  }
+}
+
+@keyframes showLine {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseNode {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 166, 166, 0.8);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 12px rgba(0, 166, 166, 0);
+  }
+}
+
+@keyframes wheelSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait-card {
+    height: 380px;
+    max-width: 320px;
+  }
+
+  .mini-console {
+    left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .portrait-card {
+    height: 330px;
+    max-width: 280px;
+  }
+
+  .quote-tag {
+    position: static;
+    margin-top: 0.75rem;
+    max-width: 100%;
+  }
+
+  .stat-tile {
+    box-shadow: none;
+  }
+
+  .featured-copy h3 {
+    @apply text-3xl;
+  }
+
+  .road-game {
+    min-height: 560px;
+    overflow-x: auto;
+  }
+
+  .route-stop span {
+    max-width: 82px;
+  }
+
+  .mini-console {
+    position: static;
+    margin-top: 0.75rem;
+  }
+}
